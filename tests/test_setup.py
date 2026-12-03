@@ -34,6 +34,7 @@ class SetupTests(TemporaryHome):
         self.write_target(".pi/agent/auth.json", '{"fixture":"not-a-credential"}\n')
         self.write_target(".pi/agent/sessions/local.jsonl", '{"local":true}\n')
         self.write_target(".pi/agent/tasks/backlog.md", "# Private requests\n")
+        self.write_target(".pi/agent/skills/local-only/SKILL.md", "# Local skill fixture\n")
         before = tree_state(self.target)
         # When
         self.setup("--apply", "pi-core", "pi-ui")
@@ -47,6 +48,7 @@ class SetupTests(TemporaryHome):
             ".pi/agent/auth.json": '{"fixture":"not-a-credential"}\n',
             ".pi/agent/sessions/local.jsonl": '{"local":true}\n',
             ".pi/agent/tasks/backlog.md": "# Private requests\n",
+            ".pi/agent/skills/local-only/SKILL.md": "# Local skill fixture\n",
         }
         for path, content in runtime.items():
             self.write_target(path, content)

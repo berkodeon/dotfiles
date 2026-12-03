@@ -38,7 +38,7 @@ agents do not apply this routing policy or launch their own children.
   Do not create tickets for greetings or every incidental sentence.
 - The private request ledger is `~/.pi/agent/tasks/backlog.md`, outside Git. Always
   pass its absolute path with `--file` after the CLI command, even when inside a
-  project. Do not change Firstmate's backlog, global tasks-axi config or hooks.
+  project. Do not change another project's backlog, global tasks-axi config or hooks.
   In a session governed by another mandatory tracker, use that tracker instead of
   creating a competing ledger; ordinary Pi may link to it without rewriting it.
 - Prefer the installed tasks-axi CLI, checked against 0.2.6. If absent, ask before

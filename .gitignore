@@ -10,6 +10,9 @@ __pycache__/
 !.env.example
 *.pem
 *.key
+**/.zshrc.secrets
+**/.zcompdump*
+**/.zsh_history
 
 # Downloaded extension dependencies, not their reproducible lockfiles.
 node_modules/

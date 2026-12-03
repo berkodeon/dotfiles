@@ -1,116 +1,48 @@
 ---
 name: quality-cycle
-description: Evidence-led work cycle for substantial features, behavioral changes, ambiguous requirements, integrations and non-trivial bug fixes. Challenge assumptions, expose product decisions, build meaningful tests, run distinct reviews and deliver a concise QA/decision handoff. Skip ceremony for direct questions and tiny edits.
+description: Evidence-led work cycle for substantial features, behavioral changes and non-trivial fixes, with concise feature reviews and QA documents. Clarify decisions, test meaningfully and review independently. Skip ceremony for direct questions and tiny edits.
 ---
 
 # Quality cycle
 
-The parent owns intent, decisions, request tracking and final acceptance. Children
-supply bounded evidence, implementation or review. Use the smallest sufficient
-cycle, not every role on every task. Existing project rules and explicit user
-instructions win. Investigation is not permission to implement or publish.
+Use the smallest sufficient cycle; the parent owns decisions and acceptance. Follow current user/project constraints. Investigation or documentation never grants implementation, live-execution, publication or shared-state permissions.
 
-## 1. Intake and evidence
+## Work cycle
 
-- Read the actual request, supplied ticket, artifacts and relevant prior decisions.
-  Reconcile delivered follow-ups with the private request ledger in Pi AGENTS.md;
-  do not lose an earlier ask when a new message arrives. State the target repo.
-- Inspect current code, callers, tests, real data and existing helpers. Use scout
-  only when a bounded independent investigation earns its overhead. Research
-  external facts only when local evidence cannot answer them; fetch primary sources.
-- For bugs, reproduce the user's experience end to end as closely as feasible
-  before editing. Record the exact failure and any simulated services or missing
-  environment. Then add a focused regression check.
-- Keep discovery bounded. Read existing evidence before repeating searches or
-  launching children. Never infer performance or quality from model names.
+1. **Understand:** read the request, callers, tests and relevant real data. Reuse existing evidence; keep primary-source research bounded. Track delivered asks with tasks-axi and execution with linked native missions.
+2. **Agree on behavior:** make a compact case matrix: ID, input, expected result, justification, approval, test level and observation. Cover boundaries, ambiguity, failures, preservation/exports and real interactions. Separate specified behavior, evidence and unknowns. Ask material choices before implementing; do not reopen settled decisions or expand scope silently.
+3. **Implement:** one writer per checkout; isolate concurrent writers without committing the user's work for convenience. Use `ponytail` and relevant testing skills with only necessary context. Preserve validation and error handling.
+4. **Verify:** reproduce bugs end to end before editing, then add a regression. Test independently justified expectations, negative cases and preservation; prefer checks that fail without the change. Run focused checks, then relevant integration/E2E tests. Record commands, results, simulations and untested environments. Mocks are not hosted verification; mutation checks stay disposable and secrets stay out of artifacts.
+5. **Review:** use two authorized fresh-context reviews of the same request, approved contract, exact diff and evidence. Reviewer checks correctness/test effectiveness; reviewer-claude challenges assumptions, missed cases and interactions. Both use `ponytail-review` and remain read-only; parent/worker runs unavailable checks. Require demonstrated findings, separate optional polish, deduplicate and assign one writer to accepted fixes. Rerun affected checks; cap review/fix rounds at two and report remaining issues. Disclose missing reviews/tool failures, follow approved retries and never silently switch execution modes. Reserve oracle for hard tradeoffs.
+6. **Deliver:** summarize outcome, decisions, actual verification, risks and next actions; reconcile every delivered ask. A completed report is not completed implementation. Separate regressions, existing limits and optional extensions. Inspect partial work before resuming. No commit, push, deployment, destructive cleanup or paid-usage change without authority.
 
-## 2. Challenge the contract before coding
+## Feature review and QA document
 
-- Identify what the user wants to achieve, not just the requested mechanism. Name
-  meaningful simpler alternatives and downstream effects; do not widen the task.
-- For behavioral changes, draft a compact case matrix: case ID, input/condition,
-  expected result, justification/source, approval state, test level and observation.
-  Start with material boundaries, missing/invalid inputs, collisions/ambiguity,
-  preservation/export behavior, failures and existing callers. Add combinations
-  that exercise actual interaction risks, not a Cartesian product of everything.
-- Classify expectations as specified, established by evidence, or requiring a user
-  decision. A test asserting the current implementation is not independent evidence
-  that its business rule is correct. Unknown behavior stays a question.
-- Parent or planner proposes options, consequences and a recommendation. Ask only
-  material product/authority choices; look up facts yourself. Put dependent
-  questions in later rounds. Wait for the answer before implementing that choice;
-  continue unrelated approved work when safe. Do not interrogate settled decisions.
-- A new finding is not automatically new scope. Separate regressions, existing
-  limitations, optional improvements and proposed extensions. Keep historical,
-  rejected or already-closed findings closed unless new evidence changes them.
+For substantial feature reviews or QA guides, deliver one concise, self-contained HTML document. Tiny tasks need only a brief reply. Document-only requests use supplied or authorized evidence without implementation or product tests; ask only about material gaps and never invent decisions or results. Scale these sections to the evidence:
 
-## 3. Implement the approved slice
+1. **Overview:** goal, changes, scope and readiness.
+2. **How it works:** compact flow diagram, precedence and fallbacks.
+3. **Behavior and decisions:** supported forms, boundaries, approvals and open choices.
+4. **Worked examples:** representative examples linked to case IDs.
+5. **Case catalogue:** searchable, filterable comparison table.
+6. **Run QA:** prerequisites, reusable inputs, authorized steps and checks.
+7. **Verification results:** expected versus observed, execution layer and limits.
+8. **Implementation review:** code excerpts, findings and dispositions; identify who reviewed what.
+9. **Limitations and next steps:** blockers, follow-ups and completion criteria.
+10. **References and provenance:** sources, versions, data dates and reproduction details.
 
-- Use one writer per checkout, with explicit ownership and success criteria.
-  Separate concurrent writers into approved isolated worktrees. Never commit the
-  user's work merely to make isolation possible.
-- Worker/delegate use the selected ponytail skill: reuse existing code, prefer the
-  smallest complete change, preserve validation and error handling. If Ponytail's
-  active rules are already injected, do not repeat their body in each handoff.
-- Pass the relevant named testing skill when useful, such as pytest-patterns or
-  playwright-best-practices. Fresh children do not receive the entire skill catalog
-  by default. Include applicable personal/project constraints in the handoff.
-- Test approved expectations independently of the implementation. Prefer a check
-  that fails before the fix or without the feature. Include important negative
-  cases and preservation invariants. Use targeted mutation checks only in a safe
-  disposable environment; never leave deliberately broken code behind.
-- Run the cheapest checks that prove the behavior, then relevant integration/E2E
-  checks. Report actual commands and results. Do not call mocks a hosted UI test.
-- For requested QA packs, create reusable inputs, independently justified expected
-  outputs and a clear runbook. Use representative real data when appropriate and
-  safe; avoid secrets. Do not generate a large pack when it adds no value.
+### Case table
 
-## 4. Review distinct risks, not duplicate summaries
+**Case | Scope | Input / setup | Rule / condition | Expected result | Why / details**
 
-For non-trivial code diffs, use fresh-context independent reviews as authorized by
-Pi AGENTS.md. Both see the same request, approved decisions, exact ref/diff and
-validation evidence, with different primary questions:
+Show decisive inputs, units, expected outputs and wrong/forbidden alternatives. Label inputs separately from expected outputs; preserve null versus zero and display precision. Give every case a useful setup summary, including lab/reference cases. Keep full assertions and evidence in row details with stable links.
 
-- reviewer: Does the implementation satisfy the approved contract? Check callers,
-  boundary/negative cases, security, test effectiveness, simplicity and readability.
-  Use ponytail-review; inspect connected code, not just the changed lines.
-- reviewer-claude: Is the contract complete for the user's goal? Challenge hidden
-  assumptions, realistic missed cases, data/API/UI/export interactions and scope.
-  Use ponytail-review as a quality baseline, not as a replacement for this question.
+Preserve IDs, source values, approvals and expectations. Mark exclusions, partial checks and unknown UI availability honestly; partial checks do not pass whole cases. Never silently rebase data, infer approval retrospectively or present historical checks as fresh verification.
 
-Both may flag any demonstrated defect; risk ownership is not blindness. Ask for
-concrete examples and file/line or contract evidence. Keep hypotheses and optional
-readability changes separate from proven bugs. Read-only reviewers do not edit.
-The current builtin reviewer cannot run shell tests; parent/worker runs the checks
-it requests. Never pretend inspection is execution or read-only prompts are an OS
-sandbox. If a required provider/tool fails, stop that lane and disclose the blocker;
-use only the explicit retry policy, not a hidden execution-mode fallback.
+### Keep it short and reviewable
 
-Parent deduplicates and judges findings. One worker fixes accepted in-scope issues;
-rerun affected checks and review only the changed blast radius. At most two
-review/fix rounds, then report remaining issues. Do not repeat for taste-only polish.
-Use oracle only for a bounded hard tradeoff, contradictory evidence or decision drift.
-If delegation tools are unavailable, disclose the missing independent review and
-perform only the authorized direct work; do not claim a child reviewed it.
+Use short sentences and compact tables. Put full setups, code, decisions and provenance in expandable details; avoid repeated caveats and oversized QA packs. Keep planned, observed and unverified claims distinct.
 
-## 5. Deliver and reconcile
+Use Kanagawa Wave throughout, including code and diagrams: background `#1F1F28`, text `#DCD7BA`, blue `#7E9CD8`, violet `#957FB8`, aqua `#7AA89F`. Render offline without external assets. Use desktop tables and labelled mobile cards, search, relevant filters, counts and reset.
 
-Give one concise, self-contained handoff, scaled to the task:
-
-1. Outcome and changed files/artifacts.
-2. Decisions: what was approved, what still needs the user, and any implementation
-   assumptions worth exposing. Do not present a retrospective choice as approval.
-3. Tests: relevant case IDs, exact checks/results and unverified environments.
-4. Findings: fixed bugs, remaining risks, optional readability improvements and
-   out-of-scope follow-ups with consequences and recommended disposition.
-5. Request receipt: account for each delivered ask; mark answered/completed, in
-   progress, queued or waiting. A report about work is not proof it was implemented.
-
-Use a Kanagawa Wave Lavish surface when decisions or comparisons benefit from it,
-not for every tiny reply. Treat submitted feedback as new input, record unresolved
-choices and respect ended sessions. No commit, push, merge, deployment, destructive
-cleanup, paid tier or billing change without applicable explicit authority.
-
-Use tasks-axi for user-request truth and native missions for child run/decision
-records. Link them rather than maintaining conflicting copies. On resume inspect
-these records and partial work before relaunching; never blindly replay a writer.
+Check case parity, exact rendered values, links, filters, deep links and desktop/mobile layout. Use an offline browser when available; disclose omitted checks. Respect permitted execution paths and treat feedback as new input, not permission to restart closed work.
